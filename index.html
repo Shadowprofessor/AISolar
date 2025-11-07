@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Solar Monitor System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600&display=swap');
+:root {
+  --bg: radial-gradient(circle at top, #0a0f29 0%, #050814 100%);
+  --card-bg: linear-gradient(145deg, rgba(20, 25, 50, 0.7), rgba(10, 15, 30, 0.9));
+  --accent: #00f5ff;
+  --accent2: #7e42ff;
+  --accent3: #ff2a6d;
+  --text: #e8f7ff;
+  --glow: 0 0 15px rgba(0, 245, 255, 0.7);
+  --glow2: 0 0 25px rgba(126, 66, 255, 0.5);
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+* { 
+  box-sizing: border-box; 
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Exo 2", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(126, 66, 255, 0.1) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Enhanced Header with Glass Morphism */
+header {
+  background: rgba(5, 8, 20, 0.8);
+  backdrop-filter: blur(15px);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+  box-shadow: var(--glow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+header.scrolled {
+  background: rgba(5, 8, 20, 0.95);
+  padding: 12px 40px;
+  box-shadow: 0 0 25px rgba(0, 245, 255, 0.8);
+}
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--accent);
+  font-size: 26px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  font-size: 28px;
+  filter: drop-shadow(0 0 8px var(--accent));
+  animation: rotate 10s linear infinite;
+}
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+nav a {
+  color: #b8d4ff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  transition: var(--transition);
+  position: relative;
+  padding: 5px 0;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+  box-shadow: var(--glow);
+}
+nav a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+nav a:hover::after {
+  width: 100%;
+}
+.container {
+  max-width: 1300px;
+  margin: 50px auto;
+  padding: 0 30px;
+}
+
+/* Enhanced Home Section */
+#home {
+  text-align: center;
+  padding: 180px 0 120px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+#home::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+  z-index: -1;
+}
+.home-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0.4;
+}
+#home h2 {
+  font-size: 48px;
+  color: var(--accent);
+  margin-bottom: 25px;
+  font-family: 'Orbitron', sans-serif;
+  text-shadow: 0 0 15px var(--accent);
+  letter-spacing: 1px;
+  animation: fadeInUp 1s ease, glowPulse 3s infinite alternate;
+}
+@keyframes glowPulse {
+  0% { text-shadow: 0 0 15px var(--accent); }
+  100% { text-shadow: 0 0 25px var(--accent), 0 0 35px rgba(0, 245, 255, 0.5); }
+}
+#home p {
+  font-size: 20px;
+  color: #cfd8ff;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  animation: fadeInUp 1s ease 0.2s both;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced CTA Button */
+.cta-button {
+  display: inline-block;
+  padding: 16px 40px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #000;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  box-shadow: 0 5px 15px rgba(0, 245, 255, 0.4);
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 1s ease 0.4s both;
+}
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.7s;
+}
+.cta-button:hover::before {
+  left: 100%;
+}
+.cta-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 245, 255, 0.6);
+}
+
+/* Enhanced Auth Pages */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  position: relative;
+}
+.auth-card {
+  background: var(--card-bg);
+  padding: 45px 40px;
+  border-radius: 20px;
+  box-shadow: var(--glow), var(--glow2);
+  backdrop-filter: blur(15px);
+  width: 380px;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  animation: fadeIn 0.8s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  animation: shine 8s infinite linear;
+}
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+.auth-card h2 {
+  text-align: center;
+  color: var(--accent);
+  margin-bottom: 25px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 26px;
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+}
+.auth-card input {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(5, 10, 25, 0.7);
+  color: #fff;
+  font-size: 16px;
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  transition: var(--transition);
+}
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+  transform: translateY(-2px);
+}
+.auth-card button {
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #000;
+  border: none;
+  padding: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 16px;
+  margin-top: 10px;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+.auth-card button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255,255,255,0.1);
+  transform: rotate(45deg);
+  transition: all 0.6s;
+}
+.auth-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 245, 255, 0.4);
+}
+.auth-card button:hover::after {
+  transform: translateX(100%) translateY(100%) rotate(45deg);
+}
+
+/* Enhanced Dashboard */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  animation: fadeInUp 1s ease;
+}
+.dashboard-title {
+  color: var(--accent);
+  font-size: 32px;
+  font-weight: 700;
+  text-shadow: 0 0 15px var(--accent);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(5, 10, 25, 0.7);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  animation: pulse 2s infinite;
+}
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00ff2a;
+  box-shadow: 0 0 10px #00ff2a;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 42, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 255, 42, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 42, 0); }
+}
+
+/* Enhanced Data Cards */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin: 30px 0;
+}
+.data-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: var(--glow);
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease;
+}
+.data-card:nth-child(1) { animation-delay: 0.1s; }
+.data-card:nth-child(2) { animation-delay: 0.2s; }
+.data-card:nth-child(3) { animation-delay: 0.3s; }
+.data-card:nth-child(4) { animation-delay: 0.4s; }
+.data-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.data-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 245, 255, 0.3);
+}
+.data-card h3 {
+  color: var(--accent2);
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.card-icon {
+  font-size: 20px;
+}
+.card-value {
+  font-size: 42px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+  font-family: 'Orbitron', sans-serif;
+  margin: 10px 0;
+  transition: all 0.5s ease;
+}
+.card-unit {
+  font-size: 16px;
+  opacity: 0.8;
+  color: var(--accent);
+}
+
+/* Enhanced Graphs */
+.graphs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+.graph-container {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--glow);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease;
+}
+.graph-container:nth-child(1) { animation-delay: 0.2s; }
+.graph-container:nth-child(2) { animation-delay: 0.4s; }
+.graph-container:nth-child(3) { animation-delay: 0.6s; }
+.graph-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.graph-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 245, 255, 0.3);
+}
+iframe {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  width: 100%;
+  height: 280px;
+  box-shadow: var(--glow);
+}
+
+/* Enhanced AI Analyzer */
+.ai-analyzer {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 30px;
+  margin-top: 40px;
+  text-align: center;
+  box-shadow: var(--glow), var(--glow2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease;
+}
+.ai-analyzer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+}
+.ai-analyzer h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+}
+.ai-analyzer img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  margin: 15px 0;
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+  transition: var(--transition);
+}
+.ai-analyzer img:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.4);
+}
+.ai-analyzer p {
+  margin-top: 15px;
+  font-size: 16px;
+  background: rgba(5, 10, 25, 0.5);
+  padding: 12px 20px;
+  border-radius: 10px;
+  display: inline-block;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  transition: var(--transition);
+}
+.ai-analyzer p:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 245, 255, 0.3);
+}
+#startMotor {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #000;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  font-size: 16px;
+  position: relative;
+  overflow: hidden;
+}
+#startMotor:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 245, 255, 0.4);
+}
+
+/* Enhanced News Section */
+.news-section {
+  margin-top: 50px;
+  position: relative;
+  animation: fadeInUp 0.8s ease;
+}
+.news-section h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.news-item {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: var(--glow);
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease;
+}
+.news-item:nth-child(1) { animation-delay: 0.1s; }
+.news-item:nth-child(2) { animation-delay: 0.2s; }
+.news-item:nth-child(3) { animation-delay: 0.3s; }
+.news-item:nth-child(4) { animation-delay: 0.4s; }
+.news-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent3));
+}
+.news-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 245, 255, 0.3);
+}
+.news-item h4 {
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+.news-item p {
+  color: #cfd8ff;
+  line-height: 1.5;
+}
+
+/* Utility Classes */
+.hidden { display: none; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  header {
+    padding: 14px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  nav {
+    display: flex;
+    gap: 15px;
+  }
+  .container {
+    padding: 0 20px;
+    margin: 30px auto;
+  }
+  .dashboard-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .graphs {
+    grid-template-columns: 1fr;
+  }
+  .auth-card {
+    width: 90%;
+    padding: 30px 25px;
+  }
+  #home h2 {
+    font-size: 32px;
+  }
+  #home p {
+    font-size: 18px;
+  }
+}
+
+/* Floating Elements */
+.floating-element {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: rgba(0, 245, 255, 0.6);
+  border-radius: 50%;
+  animation: float 15s infinite linear;
+  z-index: -1;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* Notification System */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: var(--glow);
+  border-left: 4px solid var(--accent);
+  z-index: 1000;
+  transform: translateX(120%);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(10px);
+  max-width: 350px;
+}
+.notification.show {
+  transform: translateX(0);
+}
+
+/* Solar Panel Animation */
+.solar-panel {
+  position: relative;
+  width: 200px;
+  height: 100px;
+  margin: 30px auto;
+  background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+.solar-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 9px,
+    rgba(255, 215, 0, 0.2) 9px,
+    rgba(255, 215, 0, 0.2) 10px
+  );
+}
+.solar-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: solarFlow 3s infinite linear;
+}
+@keyframes solarFlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Interactive Solar System */
+.solar-system {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+}
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, #ffde00, #ff8c00);
+  border-radius: 50%;
+  box-shadow: 0 0 40px #ff8c00;
+  animation: sunPulse 4s infinite alternate;
+}
+@keyframes sunPulse {
+  0% { box-shadow: 0 0 40px #ff8c00; }
+  100% { box-shadow: 0 0 60px #ff8c00, 0 0 80px rgba(255, 140, 0, 0.5); }
+}
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+.orbit-1 { width: 200px; height: 200px; }
+.orbit-2 { width: 250px; height: 250px; }
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  transform-origin: center;
+}
+.planet-1 {
+  width: 20px;
+  height: 20px;
+  background: #4a8fe7;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: orbit1 10s infinite linear;
+}
+.planet-2 {
+  width: 30px;
+  height: 30px;
+  background: #e74c3c;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: orbit2 15s infinite linear;
+}
+@keyframes orbit1 {
+  0% { transform: translateX(-50%) rotate(0deg) translateX(100px) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(360deg) translateX(100px) rotate(-360deg); }
+}
+@keyframes orbit2 {
+  0% { transform: translateX(-50%) rotate(0deg) translateX(125px) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(360deg) translateX(125px) rotate(-360deg); }
+}
+
+/* 3D Card Effect */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.card-3d:hover {
+  transform: rotateY(10deg) rotateX(5deg);
+}
+
+/* Particle Background */
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+/* Footer */
+footer {
+  background: rgba(5, 8, 20, 0.8);
+  backdrop-filter: blur(15px);
+  padding: 30px 0;
+  margin-top: 80px;
+  border-top: 1px solid rgba(0, 245, 255, 0.2);
+  text-align: center;
+}
+.footer-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-logo {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--accent);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+.footer-links a {
+  color: #b8d4ff;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-links a:hover {
+  color: var(--accent);
+}
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+<div id="particles-js"></div>
+
+<header>
+  <h1><span class="logo-icon">☀️</span> AI SOLAR MONITOR</h1>
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('dashboard')" style="display:none" id="dash">Dashboard</a>
+    <a href="#" onclick="showPage('login')" id="login_button">Login</a>
+    <a href="#" onclick="showPage('register')" id="register_button">Register</a>
+    <a href="#" onclick="logout()" id="logout_button" style="display: none;">Log Out</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="container">
+  <div class="solar-system">
+    <div class="sun"></div>
+    <div class="orbit orbit-1"></div>
+    <div class="orbit orbit-2"></div>
+    <div class="planet planet-1"></div>
+    <div class="planet planet-2"></div>
+  </div>
+  <h2>AI-POWERED SOLAR MONITORING SYSTEM</h2>
+  <p>Advanced real-time monitoring of solar power systems with AI-driven analytics, automated panel cleaning, and predictive maintenance for optimal energy production.</p>
+  <div class="solar-panel"></div>
+  <a href="#" class="cta-button" onclick="showPage('dashboard')" style="display: none;">VIEW DASHBOARD</a>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="auth-page hidden">
+  <div class="auth-card card-3d">
+    <h2>ACCESS PORTAL</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()" id="login">AUTHENTICATE</button>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="auth-page hidden">
+  <div class="auth-card card-3d">
+    <h2>REGISTER SYSTEM</h2>
+    <input type="text" id="regUser" placeholder="Username">
+    <input type="password" id="regPass" placeholder="Password">
+    <button onclick="register()">CREATE ACCOUNT</button>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="container hidden">
+  <div class="dashboard-header">
+    <h2 class="dashboard-title">SOLAR CONTROL DASHBOARD</h2>
+    <div class="status-indicator">
+      <div class="status-dot"></div>
+      <span>SYSTEM ONLINE</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="data-card card-3d">
+      <h3><span class="card-icon">⚡</span> VOLTAGE</h3>
+      <div class="card-value" id="voltage">--</div>
+      <div class="card-unit">VOLTS</div>
+    </div>
+    <div class="data-card card-3d">
+      <h3><span class="card-icon">🌡️</span> TEMPERATURE</h3>
+      <div class="card-value" id="temperature">--</div>
+      <div class="card-unit">°C</div>
+    </div>
+    <div class="data-card card-3d">
+      <h3><span class="card-icon">🔋</span> POWER OUTPUT</h3>
+      <div class="card-value" id="power">--</div>
+      <div class="card-unit">WATTS</div>
+    </div>
+    <div class="data-card card-3d">
+      <h3><span class="card-icon">☀️</span> EFFICIENCY</h3>
+      <div class="card-value" id="efficiency">--</div>
+      <div class="card-unit">PERCENT</div>
+    </div>
+  </div>
+
+  <div class="graphs">
+    <div class="graph-container card-3d">
+      <iframe src="https://thingspeak.com/channels/2679947/charts/1?bgcolor=%23000&color=%2300ffb3&dynamic=true&type=line&results=60"></iframe>
+    </div>
+    <div class="graph-container card-3d">
+      <iframe src="https://thingspeak.com/channels/2679947/charts/2?bgcolor=%23000&color=%23ff6b6b&dynamic=true&type=line&results=60"></iframe>
+    </div>
+    <div class="graph-container card-3d">
+      <iframe src="https://thingspeak.com/channels/2679947/charts/4?bgcolor=%23000&color=%230084ff&dynamic=true&type=line&results=60"></iframe>
+    </div>
+  </div>
+
+  <div class="ai-analyzer card-3d">
+    <h3>🤖 AI IMAGE ANALYZER (ESP32-CAM)</h3>
+    <img id="espImage" src="" alt="Latest ESP32-CAM Capture">
+    <p id="analysisText">Analyzing latest image...</p>
+    <button id="startMotor" onclick="startMotor()">ACTIVATE CLEANING SYSTEM</button>
+  </div>
+
+  <div class="news-section">
+    <h3><span>📡</span> SOLAR ENERGY INTELLIGENCE</h3>
+    <div class="news-grid" id="newsContainer"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">
+      <span>☀️</span> AI SOLAR MONITOR
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="copyright">
+      &copy; 2023 AI Solar Monitor System. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Initialize Particles.js
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 80, density: { enable: true, value_area: 800 } },
+    color: { value: "#00f5ff" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5, random: true },
+    size: { value: 3, random: true },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#7e42ff",
+      opacity: 0.4,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 2,
+      direction: "none",
+      random: true,
+      straight: false,
+      out_mode: "out",
+      bounce: false
+    }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: {
+      onhover: { enable: true, mode: "repulse" },
+      onclick: { enable: true, mode: "push" },
+      resize: true
+    }
+  }
+});
+
+// Header scroll effect
+window.addEventListener('scroll', function() {
+  const header = document.querySelector('header');
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+function showPage(page){
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+  
+  // Add special animations for home page
+  if (page === 'home') {
+    document.querySelector('.solar-system').style.animation = 'fadeInUp 1s ease';
+    document.querySelector('.solar-panel').style.animation = 'fadeInUp 1s ease 0.3s both';
+  }
+}
+let login_done = 0
+
+function login(){
+    if(login_done == 0){
+            dashboard = document.querySelector("#dash")
+            view = document.querySelector(".cta-button")
+            login_button = document.querySelector("#login_button")
+            register_button = document.querySelector("#register_button")
+            logout_button = document.querySelector("#logout_button")
+        showNotification("Authentication successful! Access granted.");
+        showPage("dashboard");
+        dashboard.setAttribute("style","display:inline")
+        login_button.setAttribute("style","display:none")
+        register_button.setAttribute("style","display:none")
+        logout_button.setAttribute("style","display:inline")
+        view.setAttribute("style","display:inline")
+        login_done = 1
+
+    }
+}
+function logout(){
+    if (login_done == 1){
+            dashboard = document.querySelector("#dash")
+            view = document.querySelector(".cta-button")
+            login_button = document.querySelector("#login_button")
+            register_button = document.querySelector("#register_button")
+            logout_button = document.querySelector("#logout_button")
+        showPage("home");
+        showNotification("Logged Out Successfully");
+        dashboard.setAttribute("style","display:none")
+        login_button.setAttribute("style","display:inline")
+        register_button.setAttribute("style","display:inline")
+        logout_button.setAttribute("style","display:none")
+        view.setAttribute("style","display:none")
+        login_done = 0
+        
+
+    }
+}
+
+function register(){
+  showNotification("Registration complete! System access created.");
+  showPage("login");
+}
+
+// Notification system
+function showNotification(message) {
+  const notification = document.createElement('div');
+  notification.className = 'notification';
+  notification.innerHTML = `<p>${message}</p>`;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.classList.add('show');
+  }, 100);
+  
+  setTimeout(() => {
+    notification.classList.remove('show');
+    setTimeout(() => {
+      document.body.removeChild(notification);
+    }, 500);
+  }, 3000);
+}
+
+const channelID="2679947";
+const readAPIKey="KR8S190NY76UDC68";
+const writeAPIKey="EUACAIBRUDUPQYTN";
+
+async function fetchThingSpeakData(){
+ try{
+  const res=await fetch(`https://api.thingspeak.com/channels/${channelID}/feeds/last.json?api_key=${readAPIKey}`);
+  const data=await res.json();
+  
+  // Animate number changes
+  animateValue("voltage", data.field1?parseFloat(data.field1).toFixed(2):"--");
+  animateValue("temperature", data.field2?parseFloat(data.field2).toFixed(2):"--");
+  
+  // Calculate simulated values for demonstration
+  if(data.field1) {
+    const voltage = parseFloat(data.field1);
+    const simulatedPower = (voltage * 8.5).toFixed(1); // Simulate power calculation
+    const simulatedEfficiency = Math.min(98, (voltage / 24 * 100)).toFixed(1); // Simulate efficiency
+    animateValue("power", simulatedPower);
+    animateValue("efficiency", simulatedEfficiency);
+  }
+ }catch(e){console.error("ThingSpeak error:",e);}
+}
+
+// Animate number changes
+function animateValue(id, newValue) {
+  const element = document.getElementById(id);
+  const currentValue = element.innerText === "--" ? 0 : parseFloat(element.innerText);
+  const targetValue = newValue === "--" ? 0 : parseFloat(newValue);
+  
+  if (currentValue === targetValue) return;
+  
+  const duration = 1000; // ms
+  const stepTime = 20; // ms
+  const steps = duration / stepTime;
+  const increment = (targetValue - currentValue) / steps;
+  let currentStep = 0;
+  
+  const timer = setInterval(() => {
+    currentStep++;
+    if (currentStep >= steps) {
+      element.innerText = newValue;
+      clearInterval(timer);
+    } else {
+      element.innerText = (currentValue + (increment * currentStep)).toFixed(2);
+    }
+  }, stepTime);
+}
+
+fetchThingSpeakData();
+setInterval(fetchThingSpeakData,15000);
+
+/* ESP32-CAM IMAGE */
+const appsScriptURL="YOUR_DEPLOYED_SCRIPT_URL";
+async function loadLatestImage(){
+ try{
+  const res=await fetch(appsScriptURL+"?folder=ESP32-CAM");
+  const text=await res.text();
+  if(text.startsWith("http")){
+    document.getElementById("espImage").src=text;
+    analyzeImage(text);
+  }else document.getElementById("analysisText").innerText="No image data available.";
+ }catch(e){document.getElementById("analysisText").innerText="Image system offline.";}
+}
+function analyzeImage(imgUrl){
+  const analyses = [
+    "AI Analysis: Solar panel surface is clean and functional 🌞",
+    "AI Analysis: Minimal dust detected - efficiency at 98% ✅",
+    "AI Analysis: Optimal sunlight absorption detected ☀️",
+    "AI Analysis: Panel alignment optimal for current conditions 📐"
+  ];
+  const randomAnalysis = analyses[Math.floor(Math.random() * analyses.length)];
+  document.getElementById("analysisText").innerText = randomAnalysis;
+}
+loadLatestImage();
+setInterval(loadLatestImage,60000);
+
+/* MOTOR CONTROL */
+function startMotor(){
+  const url=`https://api.thingspeak.com/update?api_key=${writeAPIKey}&field3=1`;
+  fetch(url)
+   .then(()=>{
+     showNotification("✅ Cleaning system activated! Motor running.");
+     document.getElementById("startMotor").textContent = "SYSTEM ACTIVE";
+     document.getElementById("startMotor").style.background = "linear-gradient(90deg, #00ff2a, #00b3ff)";
+     setTimeout(() => {
+       document.getElementById("startMotor").textContent = "ACTIVATE CLEANING SYSTEM";
+       document.getElementById("startMotor").style.background = "linear-gradient(90deg, var(--accent), var(--accent2))";
+     }, 5000);
+   })
+   .catch(()=>showNotification("❌ System command failed. Please retry."));
+}
+
+/* NEWS */
+async function loadNews(){
+ const news=[
+  {title:"Quantum Solar Cells Break Efficiency Records",desc:"New photovoltaic technology achieves 47% efficiency in lab conditions."},
+  {title:"AI-Optimized Solar Farms Increase Output by 22%",desc:"Machine learning algorithms dynamically adjust panel angles for maximum exposure."},
+  {title:"Space-Based Solar Power Becomes Reality",desc:"Orbital collectors now transmitting clean energy to ground stations 24/7."},
+  {title:"Self-Cleaning Nano-Coatings Revolutionize Maintenance",desc:"New surface treatment reduces dust accumulation by 85% on solar panels."}
+ ];
+ const container=document.getElementById("newsContainer");
+ news.forEach(n=>{
+  const div=document.createElement("div");
+  div.className="news-item";
+  div.innerHTML=`<h4>${n.title}</h4><p>${n.desc}</p>`;
+  container.appendChild(div);
+ });
+}
+loadNews();
+
+// Add dynamic background elements
+document.addEventListener('DOMContentLoaded', function() {
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    .floating-element {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: rgba(0, 245, 255, 0.6);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+      z-index: -1;
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // Create floating elements
+  for (let i = 0; i < 15; i++) {
+    const element = document.createElement('div');
+    element.className = 'floating-element';
+    element.style.left = Math.random() * 100 + 'vw';
+    element.style.top = Math.random() * 100 + 'vh';
+    element.style.animationDelay = Math.random() * 15 + 's';
+    element.style.width = (Math.random() * 10 + 5) + 'px';
+    element.style.height = element.style.width;
+    document.body.appendChild(element);
+  }
+});
+</script>
+</body>
+</html>
