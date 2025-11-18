@@ -637,7 +637,7 @@ iframe {
     font-size: 18px;
   }
 }
-
+    
 /* Floating Elements */
 .floating-element {
   position: fixed;
@@ -940,6 +940,14 @@ footer {
     <h3>🤖 AI IMAGE ANALYZER (ESP32-CAM)</h3>
     <img id="espImage" src="" alt="Latest ESP32-CAM Capture">
     <p id="analysisText">Analyzing latest image...</p>
+
+    <!-- New file upload UI -->
+    <div style="margin-top:20px;">
+      <input type="file" id="imageUpload" accept="image/*">
+      <button id="uploadBtn">Upload & Analyze</button>
+      <div id="uploadResult" style="margin-top:12px;color:#cfd8ff"></div>
+    </div>
+
     <button id="startMotor" onclick="startMotor()">ACTIVATE CLEANING SYSTEM</button>
   </div>
 
@@ -1226,6 +1234,40 @@ document.addEventListener('DOMContentLoaded', function() {
     element.style.width = (Math.random() * 10 + 5) + 'px';
     element.style.height = element.style.width;
     document.body.appendChild(element);
+  }
+});
+
+
+// File upload + prediction to local Flask server
+const predictionEndpoint = "http://localhost:5000/predict"; // adjust if hosted elsewhere
+
+document.getElementById('uploadBtn').addEventListener('click', async () => {
+  const input = document.getElementById('imageUpload');
+  const file = input.files && input.files[0];
+  if (!file) { showNotification('Please select an image to upload.'); return; }
+
+  const form = new FormData();
+  form.append('image', file);
+
+  try {
+    document.getElementById('uploadResult').innerText = 'Uploading and analyzing...';
+    const res = await fetch(predictionEndpoint, { method: 'POST', body: form });
+    if (!res.ok) throw new Error('Server error');
+    const data = await res.json();
+
+    // Display result
+    document.getElementById('espImage').src = URL.createObjectURL(file);
+    document.getElementById('analysisText').innerText = `Prediction: ${data.predicted_class} (${(data.confidence*100).toFixed(2)}%)`;
+
+    let probsText = '';
+    for (const [k,v] of Object.entries(data.probabilities)){
+      probsText += `${k}: ${(v*100).toFixed(2)}%\n`;
+    }
+    document.getElementById('uploadResult').innerText = probsText;
+  } catch (e) {
+    console.error(e);
+    showNotification('Prediction failed. Ensure the backend server is running.');
+    document.getElementById('uploadResult').innerText = 'Prediction failed.';
   }
 });
 </script>

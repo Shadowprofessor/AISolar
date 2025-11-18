@@ -1,0 +1,14 @@
+# Solar Fault Detection Dataset Configuration
+
+path: C:\Users\PRIYANSHU SHARMA\Downloads\solar\Faulty_solar_panel
+
+train: train
+val: val
+
+names:
+  0: Dusty
+  1: Electrical-damage
+  2: Physical-Damage
+  3: Snow-Covered
+  4: Clean
+  5: Bird-drop
